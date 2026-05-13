@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" id="meta-theme" content="#1a1a2e"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="My Tracker"/>
+  <title>My Tracker</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- Toast notifications -->
+  <div id="toast-container"></div>
+
+  <!-- Level-up modal -->
+  <div id="levelup-modal" class="hidden">
+    <div class="levelup-box">
+      <div class="levelup-avatar">⭐</div>
+      <div class="levelup-tag">Level Up!</div>
+      <div class="levelup-level">Level 2</div>
+      <div class="levelup-title">Apprentice</div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <main id="main-content">
+
+    <!-- Today -->
+    <section id="view-today" class="view active">
+      <div class="loading">Loading...</div>
+    </section>
+
+    <!-- Habits -->
+    <section id="view-habits" class="view"></section>
+
+    <!-- Log -->
+    <section id="view-log" class="view"></section>
+
+    <!-- Achievements -->
+    <section id="view-achievements" class="view"></section>
+
+    <!-- Stats -->
+    <section id="view-stats" class="view"></section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view"></section>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-view="today">
+      <span class="nav-icon">🏠</span>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-view="habits">
+      <span class="nav-icon">✅</span>
+      <span>Habits</span>
+    </button>
+    <button class="nav-btn" data-view="log">
+      <span class="nav-icon">➕</span>
+      <span>Log</span>
+    </button>
+    <button class="nav-btn" data-view="achievements">
+      <span class="nav-icon">🏆</span>
+      <span>Awards</span>
+    </button>
+    <button class="nav-btn" data-view="stats">
+      <span class="nav-icon">📊</span>
+      <span>Stats</span>
+    </button>
+    <button class="nav-btn" data-view="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- Adhan.js for prayer time calculation -->
+<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/dist/adhan.min.js"></script>
+
+<!-- App modules (order matters — each builds on the previous) -->
+<script src="js/db.js"></script>
+<script src="js/gamification.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/prayers.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/recommendations.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
